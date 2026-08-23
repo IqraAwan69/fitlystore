@@ -1,0 +1,40 @@
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;"><span class="dot"></span>{{ site.siteName }}</div>
+        <p style="max-width:32ch;">{{ site.footerText }}</p>
+      </div>
+      <div>
+        <h5>Site</h5>
+        <ul>
+          <li><a href="/#products">Shop</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a></li>
+          {% if site.facebook %}<li><a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
+          {% if site.instagram %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+          {% if site.tiktok %}<li><a href="{{ site.tiktok }}" target="_blank" rel="noopener">TikTok</a></li>{% endif %}
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms &amp; Conditions</a></li>
+          <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 {{ site.siteName }}. All products link to their original Daraz listing.</span>
+    </div>
+  </div>
+</footer>

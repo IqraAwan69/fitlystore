@@ -1,0 +1,124 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Editorial workflow lets you save drafts and review before publishing live.
+# Set to false if you'd rather have every save go live immediately.
+publish_mode: editorial_workflow
+
+media_folder: "src/images/uploads"
+public_folder: "/images/uploads"
+
+site_url: https://fitlystore.netlify.app
+display_url: https://fitlystore.netlify.app
+logo_url: /images/uploads/fitly-logo.svg
+
+collections:
+  - name: "products"
+    label: "Products"
+    label_singular: "Product"
+    folder: "src/products"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — Rs. {{price}}"
+    fields:
+      - { label: "Product Name", name: "title", widget: "string" }
+      - { label: "URL Slug", name: "slug", widget: "string", required: false, hint: "Leave blank to auto-generate from the product name. Only edit this if you want a specific web address." }
+      - { label: "Category", name: "category", widget: "string", hint: "Type a category name, e.g. Recovery, Strength, Cardio. Keep spelling consistent across products." }
+      - { label: "Price (Rs.)", name: "price", widget: "number", value_type: "float" }
+      - { label: "Compare-at Price (Rs.)", name: "comparePrice", widget: "number", value_type: "float", required: false, hint: "Optional — shown crossed out to indicate a discount." }
+      - label: "Product Images"
+        name: "images"
+        widget: "list"
+        required: false
+        field: { label: "Image", name: "image", widget: "image" }
+      - { label: "Short Description", name: "description", widget: "text", hint: "Shown on the homepage card and in search results." }
+      - { label: "Full Description", name: "body", widget: "markdown", hint: "Shown on the product's own page." }
+      - label: "Features"
+        name: "features"
+        widget: "list"
+        required: false
+        field: { label: "Feature", name: "feature", widget: "string" }
+      - { label: "Daraz Affiliate Link", name: "darazLink", widget: "string", hint: "The full Daraz product/affiliate URL. This powers the Buy on Daraz button." }
+      - { label: "Affiliate / Tracking Code", name: "affiliateCode", widget: "string", required: false }
+      - { label: "Show on Homepage", name: "featured", widget: "boolean", default: true }
+      - { label: "Published", name: "published", widget: "boolean", default: true, hint: "Turn off to hide this product from the live site without deleting it." }
+      - label: "SEO & Social Sharing"
+        name: "seo"
+        widget: "object"
+        collapsed: true
+        required: false
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string", required: false }
+          - { label: "Meta Description", name: "description", widget: "text", required: false }
+          - { label: "Keywords", name: "keywords", widget: "string", required: false }
+          - { label: "Social Share Image", name: "ogImage", widget: "image", required: false }
+
+  - name: "banners"
+    label: "Homepage Banners"
+    label_singular: "Banner"
+    folder: "src/banners"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Headline", name: "title", widget: "string", hint: "You can use <br> for a line break and <em>word</em> to italicize a word, matching the current homepage style." }
+      - { label: "Subtitle", name: "subtitle", widget: "text", required: false }
+      - { label: "Background Image", name: "image", widget: "image", required: false }
+      - { label: "Button Text", name: "ctaText", widget: "string", default: "Shop Fitly on Daraz" }
+      - { label: "Button Link", name: "ctaLink", widget: "string" }
+      - { label: "Active", name: "active", widget: "boolean", default: true }
+      - { label: "Order", name: "order", widget: "number", default: 1 }
+
+  - name: "faq"
+    label: "FAQ"
+    label_singular: "FAQ Item"
+    folder: "src/faq"
+    create: true
+    slug: "{{order}}-{{slug}}"
+    summary: "{{question}}"
+    fields:
+      - { label: "Question", name: "question", widget: "string" }
+      - { label: "Answer", name: "answer", widget: "text" }
+      - { label: "Order", name: "order", widget: "number", default: 1 }
+
+  - name: "pages"
+    label: "Website Pages"
+    label_singular: "Page"
+    folder: "src/pages"
+    create: false
+    fields:
+      - { label: "Page Title", name: "title", widget: "string" }
+      - { label: "Web Address (do not change)", name: "permalink", widget: "string", hint: "Changing this will break links to this page." }
+      - { label: "Layout (do not change)", name: "layout", widget: "hidden", default: "layouts/page.njk" }
+      - { label: "Content", name: "body", widget: "markdown" }
+      - label: "SEO"
+        name: "seo"
+        widget: "object"
+        collapsed: true
+        required: false
+        fields:
+          - { label: "SEO Title", name: "title", widget: "string", required: false }
+          - { label: "Meta Description", name: "description", widget: "text", required: false }
+
+  - name: "settings"
+    label: "Site Settings"
+    editor:
+      preview: false
+    files:
+      - label: "General & Branding"
+        name: "general"
+        file: "src/_data/site.json"
+        fields:
+          - { label: "Site Name", name: "siteName", widget: "string" }
+          - { label: "Live Website Address", name: "url", widget: "string", hint: "Your real Netlify URL or custom domain, no trailing slash. Used for SEO tags and the sitemap." }
+          - { label: "Logo", name: "logo", widget: "image", required: false }
+          - { label: "Favicon", name: "favicon", widget: "image", required: false }
+          - { label: "Primary Color", name: "primaryColor", widget: "color", required: false }
+          - { label: "Accent Color", name: "accentColor", widget: "color", required: false }
+          - { label: "Contact Email", name: "contactEmail", widget: "string" }
+          - { label: "Facebook URL", name: "facebook", widget: "string", required: false }
+          - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+          - { label: "TikTok URL", name: "tiktok", widget: "string", required: false }
+          - { label: "Footer Text", name: "footerText", widget: "text", required: false }
+          - { label: "Default SEO Title", name: "defaultSeoTitle", widget: "string", required: false }
+          - { label: "Default Meta Description", name: "defaultSeoDescription", widget: "text", required: false }

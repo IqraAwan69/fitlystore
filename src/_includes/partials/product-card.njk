@@ -1,0 +1,17 @@
+<div class="product-card">
+  {% if p.data.images and p.data.images.length %}
+    <a href="{{ p.url }}"><img src="{{ p.data.images[0].image }}" alt="{{ p.data.title }}" loading="lazy" class="product-card-img"></a>
+  {% else %}
+    <a href="{{ p.url }}" class="product-card-img placeholder">{{ p.data.title }}</a>
+  {% endif %}
+  <div class="product-card-body">
+    <p class="eyebrow">{{ p.data.category }}</p>
+    <h4><a href="{{ p.url }}">{{ p.data.title }}</a></h4>
+    <p class="product-card-desc">{{ p.data.description }}</p>
+    <div class="product-card-price">
+      <span class="price-now">{{ p.data.price | money }}</span>
+      {% if p.data.comparePrice %}<span class="price-was">{{ p.data.comparePrice | money }}</span>{% endif %}
+    </div>
+    <a class="cta small" href="{{ p.data.darazLink }}" target="_blank" rel="nofollow sponsored noopener">Buy on Daraz →</a>
+  </div>
+</div>

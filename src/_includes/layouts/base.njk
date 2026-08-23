@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+{# ---------- SEO: on product pages, read from the paginated product; otherwise from normal page front matter ---------- #}
+{% set activeSeo = p.data.seo if product and p else seo %}
+{% set activeTitle = p.data.title if product and p else title %}
+{% set activeDescription = p.data.description if product and p else description %}
+{% set pageTitle = activeSeo.title or activeTitle or site.defaultSeoTitle %}
+{% set pageDescription = activeSeo.description or activeDescription or site.defaultSeoDescription %}
+{% set pageImage = activeSeo.ogImage or site.logo %}
+{% set canonicalUrl = site.url + page.url %}
+
+<title>{{ pageTitle }}{% if pageTitle != site.siteName %} · {{ site.siteName }}{% endif %}</title>
+<meta name="description" content="{{ pageDescription }}">
+{% if activeSeo.keywords %}<meta name="keywords" content="{{ activeSeo.keywords }}">{% endif %}
+<link rel="canonical" href="{{ canonicalUrl }}">
+<link rel="icon" href="{{ site.favicon }}">
+
+{# Open Graph / social sharing #}
+<meta property="og:type" content="{{ 'product' if product else 'website' }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDescription }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:image" content="{{ site.url }}{{ pageImage }}">
+<meta property="og:site_name" content="{{ site.siteName }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ pageTitle }}">
+<meta name="twitter:description" content="{{ pageDescription }}">
+<meta name="twitter:image" content="{{ site.url }}{{ pageImage }}">
+
+{# Structured data for products is injected by product.njk #}
+{% block structuredData %}{% endblock %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,680&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>:root{ --primary: {{ site.primaryColor }}; --accent: {{ site.accentColor }}; }</style>
+</head>
+<body>
+
+{% include "partials/header.njk" %}
+
+<main>
+{{ content | safe }}
+</main>
+
+{% include "partials/footer.njk" %}
+
+{# Netlify Identity powers the secure admin login - required for Decap CMS #}
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", (user) => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
+</body>
+</html>
