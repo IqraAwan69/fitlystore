@@ -1,5 +1,5 @@
 ---
-layout: layouts/page.njk
+layout: page
 title: Affiliate Disclosure
 permalink: /affiliate-disclosure/
 seo:

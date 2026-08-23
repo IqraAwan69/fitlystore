@@ -89,7 +89,7 @@ collections:
     fields:
       - { label: "Page Title", name: "title", widget: "string" }
       - { label: "Web Address (do not change)", name: "permalink", widget: "string", hint: "Changing this will break links to this page." }
-      - { label: "Layout (do not change)", name: "layout", widget: "hidden", default: "layouts/page.njk" }
+      - { label: "Layout (do not change)", name: "layout", widget: "hidden", default: "page" }
       - { label: "Content", name: "body", widget: "markdown" }
       - label: "SEO"
         name: "seo"

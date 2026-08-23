@@ -1,5 +1,5 @@
 ---
-layout: layouts/page.njk
+layout: page
 title: Terms & Conditions
 permalink: /terms/
 seo:
